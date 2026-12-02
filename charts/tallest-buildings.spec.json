@@ -1,0 +1,38 @@
+{
+  "options": {
+    "angleLabels": true,
+    "color": "#3F37C9,#4361EE,#4895EF,#4CC9F0,#7B2CBF,#9D4EDD,#C77DFF,#F72585,#FF6D00,#FF9E00",
+    "decimals": 0,
+    "heading": "Tallest buildings · metres",
+    "height": 250,
+    "labels": [
+      "Burj Khalifa",
+      "Merdeka 118",
+      "Shanghai Tower",
+      "Makkah Royal Clock Tower",
+      "Ping An",
+      "Lotte World Tower",
+      "One World Trade Center",
+      "Guangzhou CTF",
+      "Tianjin CTF",
+      "CITIC Tower"
+    ],
+    "showValues": true,
+    "theme": "light",
+    "values": [
+      828,
+      678.9,
+      632,
+      601,
+      599.1,
+      554.5,
+      541.3,
+      530,
+      530,
+      527.7
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

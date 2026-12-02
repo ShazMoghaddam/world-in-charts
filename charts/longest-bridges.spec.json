@@ -1,0 +1,56 @@
+{
+  "options": {
+    "color": "#2B6CB0,#F6AD55",
+    "decimals": 1,
+    "heading": "Longest bridges · km",
+    "horizontal": true,
+    "labels": [
+      "Danyang–Kunshan",
+      "Changhua–Kaohsiung",
+      "Kita–Yaita",
+      "Tianjin",
+      "Cangde",
+      "Weinan Weihe",
+      "Bang Na Expressway",
+      "Beijing",
+      "Metro Manila Skyway",
+      "Lake Pontchartrain"
+    ],
+    "patterns": "solid,stripes",
+    "series": [
+      "Rail bridge",
+      "Road bridge"
+    ],
+    "stacked": true,
+    "theme": "light",
+    "values": [
+      [
+        164.8,
+        157.3,
+        114.4,
+        113.7,
+        105.9,
+        79.7,
+        0,
+        48.2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        54,
+        0,
+        39.2,
+        38.4
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

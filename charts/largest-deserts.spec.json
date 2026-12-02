@@ -1,0 +1,68 @@
+{
+  "options": {
+    "decimals": 0,
+    "heading": "Largest deserts · thousand km²",
+    "horizontal": true,
+    "labels": [
+      "Antarctic",
+      "Arctic",
+      "Sahara",
+      "Great Australian",
+      "Arabian",
+      "Gobi",
+      "Kalahari",
+      "Patagonian",
+      "Syrian",
+      "Great Basin"
+    ],
+    "patterns": "solid,stripes,dots",
+    "series": [
+      "Polar",
+      "Hot",
+      "Cold winter"
+    ],
+    "stacked": true,
+    "theme": "light",
+    "values": [
+      [
+        14200,
+        13900,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        9200,
+        2700,
+        2330,
+        0,
+        900,
+        0,
+        500,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1295,
+        0,
+        673,
+        0,
+        492.098
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

@@ -1,0 +1,56 @@
+{
+  "options": {
+    "color": "#C1440E,#E9C46A",
+    "decimals": 1,
+    "heading": "Oldest continuously inhabited cities · thousand years",
+    "horizontal": true,
+    "labels": [
+      "Byblos",
+      "Argos",
+      "Susa (Shush)",
+      "Plovdiv",
+      "Faiyum",
+      "Athens",
+      "Jerusalem",
+      "Damascus",
+      "Aleppo",
+      "Jericho"
+    ],
+    "patterns": "solid,stripes",
+    "series": [
+      "Lived in since (cautious date)",
+      "Older claims"
+    ],
+    "stacked": true,
+    "theme": "light",
+    "values": [
+      [
+        7.025,
+        7.025,
+        6.225,
+        6.025,
+        6.025,
+        6.025,
+        5.525,
+        5.025,
+        5.025,
+        3.925
+      ],
+      [
+        3.8,
+        0,
+        0,
+        2,
+        1.2,
+        1,
+        1,
+        6,
+        2,
+        7.7
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

@@ -1,0 +1,38 @@
+{
+  "options": {
+    "angleLabels": true,
+    "goal": 828,
+    "goalLabel": "Burj Khalifa",
+    "heading": "Tallest waterfalls · metres",
+    "height": 240,
+    "highlight": "none",
+    "labels": [
+      "Angel Falls",
+      "Tugela Falls",
+      "Tres Hermanas",
+      "Olo'upena Falls",
+      "Yumbilla",
+      "Vinnufossen",
+      "Balåifossen",
+      "Pu'uka'oku Falls",
+      "James Bruce Falls",
+      "Browne Falls"
+    ],
+    "theme": "light",
+    "values": [
+      979,
+      948,
+      914,
+      900,
+      896,
+      860,
+      850,
+      840,
+      840,
+      836
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

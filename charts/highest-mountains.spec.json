@@ -1,0 +1,53 @@
+{
+  "options": {
+    "heading": "Highest mountains · metres",
+    "horizontal": true,
+    "labels": [
+      "Everest",
+      "K2",
+      "Kangchenjunga",
+      "Lhotse",
+      "Makalu",
+      "Cho Oyu",
+      "Dhaulagiri I",
+      "Manaslu",
+      "Nanga Parbat",
+      "Annapurna I"
+    ],
+    "patterns": "solid,stripes",
+    "series": [
+      "Height above sea level",
+      "Prominence"
+    ],
+    "theme": "light",
+    "values": [
+      [
+        8849,
+        8611,
+        8586,
+        8516,
+        8485,
+        8188,
+        8167,
+        8163,
+        8126,
+        8091
+      ],
+      [
+        8849,
+        4020,
+        3922,
+        610,
+        2378,
+        2340,
+        3357,
+        3092,
+        4608,
+        2984
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

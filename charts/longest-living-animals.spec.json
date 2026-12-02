@@ -1,0 +1,37 @@
+{
+  "options": {
+    "angleLabels": true,
+    "color": "#E63946,#F4A261,#E9C46A,#2A9D8F,#264653,#8AB17D,#6D597A,#B56576,#355070,#E76F51",
+    "heading": "Longest-living animals · years",
+    "height": 240,
+    "labels": [
+      "Ocean quahog",
+      "Greenland shark",
+      "Bowhead whale",
+      "Rougheye rockfish",
+      "Red sea urchin",
+      "Seychelles tortoise",
+      "Galápagos tortoise",
+      "Shortraker rockfish",
+      "Lake sturgeon",
+      "Orange roughy"
+    ],
+    "showValues": true,
+    "theme": "light",
+    "values": [
+      507,
+      272,
+      211,
+      205,
+      200,
+      194,
+      177,
+      157,
+      152,
+      149
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

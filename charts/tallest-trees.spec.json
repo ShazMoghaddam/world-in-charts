@@ -1,0 +1,83 @@
+{
+  "options": {
+    "angleLabels": true,
+    "decimals": 0,
+    "heading": "Tallest trees by species · metres",
+    "height": 240,
+    "labels": [
+      "Coast redwood",
+      "South Tibetan cypress",
+      "Sitka spruce",
+      "Coast Douglas-fir",
+      "Yellow meranti",
+      "Giant sequoia",
+      "Mountain ash",
+      "Southern blue gum",
+      "Manna gum",
+      "Angelim vermelho"
+    ],
+    "patterns": "solid,stripes,dots,grid",
+    "series": [
+      "North America",
+      "Asia",
+      "Australia",
+      "South America"
+    ],
+    "showValues": true,
+    "stacked": true,
+    "theme": "light",
+    "values": [
+      [
+        116.07,
+        0,
+        100.2,
+        99.5,
+        0,
+        96.37,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        102.3,
+        0,
+        0,
+        97.58,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        96,
+        92,
+        91.3,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        88.5
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

@@ -1,0 +1,36 @@
+{
+  "options": {
+    "color": "#FF5A5F,#FF7B6B,#FF9A76,#FFB385,#FFC857,#9BE564,#3DDC97,#2EC4B6,#1B9AAA,#3A86FF",
+    "heading": "Countries with the most coral reef · km² of reef",
+    "horizontal": true,
+    "labels": [
+      "Indonesia",
+      "Australia",
+      "Philippines",
+      "France",
+      "Papua New Guinea",
+      "Fiji",
+      "Maldives",
+      "Saudi Arabia",
+      "Marshall Islands",
+      "India"
+    ],
+    "showValues": true,
+    "theme": "light",
+    "values": [
+      51020,
+      48960,
+      25060,
+      14280,
+      13840,
+      10020,
+      8920,
+      6660,
+      6110,
+      5790
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

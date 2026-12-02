@@ -1,0 +1,54 @@
+{
+  "options": {
+    "heading": "Highest active volcanoes · metres",
+    "horizontal": true,
+    "labels": [
+      "Ojos del Salado",
+      "Llullaillaco",
+      "Tipas",
+      "Incahuasi",
+      "Coropuna",
+      "El Cóndor",
+      "Parinacota",
+      "Chimborazo",
+      "Pular",
+      "El Solo"
+    ],
+    "patterns": "solid,stripes",
+    "series": [
+      "Last eruption dated",
+      "No dated eruption"
+    ],
+    "stacked": true,
+    "theme": "light",
+    "values": [
+      [
+        6879,
+        6739,
+        0,
+        0,
+        0,
+        0,
+        6336,
+        6261,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        6658,
+        6638,
+        6377,
+        6373,
+        0,
+        0,
+        6233,
+        6205
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

@@ -1,0 +1,54 @@
+{
+  "options": {
+    "heading": "Oldest living individual trees · years",
+    "horizontal": true,
+    "labels": [
+      "Gran Abuelo",
+      "Unnamed bristlecone",
+      "Methuselah",
+      "Sarv-e Abarkuh",
+      "Gümeli Porsuğu",
+      "Llangernyw Yew",
+      "The Ancient Yew of Tisbury",
+      "Oliveira do Mouchão",
+      "The President",
+      "Patriarca da Floresta"
+    ],
+    "patterns": "solid,stripes",
+    "series": [
+      "Ring-counted",
+      "Estimated only"
+    ],
+    "stacked": true,
+    "theme": "light",
+    "values": [
+      [
+        3655,
+        0,
+        4858,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        1829,
+        5075,
+        0,
+        4500,
+        4115,
+        4000,
+        4000,
+        3350,
+        3200,
+        3020
+      ]
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

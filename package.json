@@ -9,14 +9,29 @@
     "banner": "node scripts/banner.mjs",
     "check": "node scripts/check.mjs"
   },
-  "keywords": ["data", "facts", "charts", "bezel-charts", "geography", "nature", "dataviz"],
+  "keywords": [
+    "data",
+    "facts",
+    "charts",
+    "bezel-charts",
+    "geography",
+    "nature",
+    "dataviz"
+  ],
   "author": "Shaz Moghaddam (https://shazmoghaddam.github.io/)",
   "license": "MIT",
   "homepage": "https://shazmoghaddam.github.io/",
-  "repository": { "type": "git", "url": "https://github.com/ShazMoghaddam/world-in-charts.git" },
-  "bugs": { "url": "https://github.com/ShazMoghaddam/world-in-charts/issues" },
-  "engines": { "node": ">=18" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ShazMoghaddam/world-in-charts.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ShazMoghaddam/world-in-charts/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
   "devDependencies": {
-    "bezel-charts": "^1.12.0"
+    "bezel-charts": "^1.13.0"
   }
 }

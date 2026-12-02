@@ -1,0 +1,38 @@
+{
+  "options": {
+    "angleLabels": true,
+    "heading": "Deepest lakes · metres below the surface",
+    "height": 220,
+    "highlight": "none",
+    "labels": [
+      "Baikal",
+      "Tanganyika",
+      "Caspian Sea",
+      "O'Higgins / San Martín",
+      "Vostok",
+      "Argentino",
+      "Malawi",
+      "Issyk-Kul",
+      "Great Slave",
+      "Crater Lake"
+    ],
+    "showValues": true,
+    "suffix": " m",
+    "theme": "light",
+    "values": [
+      -1642,
+      -1470,
+      -1025,
+      -836,
+      -800,
+      -719,
+      -706,
+      -668,
+      -614,
+      -592
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}
