@@ -13,6 +13,9 @@ World in Charts uses date versions: `vYYYY.MM` for each release, with a third nu
 - Bezel Charts is updated to 1.11.0, which gives the same SVG every time it draws the same chart. The build's own workaround for random ids is gone.
 - Goal labels (Everest, Burj Khalifa) now have a light outline, so they stay readable where they cross the dashed line.
 - The total in the middle of the largest lakes donut is sized to fit the ring.
+- New Redraw charts workflow: on Dependabot's pull requests it redraws the charts, commits them to the same pull request and runs the checks again. It stops without committing if anything other than the charts changes. It uses the shared workflow from Bezel Charts 1.12.1, so a fix there reaches every project.
+- Dependabot now gives bezel-charts a pull request of its own, checked monthly, and groups the other packages and the GitHub Actions.
+- The checks can be run by hand from the Actions tab.
 
 ## v2026.11.1 (16 November 2026)
 
