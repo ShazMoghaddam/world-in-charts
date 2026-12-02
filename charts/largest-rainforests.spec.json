@@ -1,0 +1,37 @@
+{
+  "options": {
+    "centerLabel": "thousand km² in all",
+    "color": "#0B6E4F,#2E9E5B,#6CC04A,#B5D334,#F2C14E,#8A9A5B",
+    "decimals": 0,
+    "heading": "Largest tropical rainforests · share of the top 10's primary forest",
+    "height": 220,
+    "labels": [
+      "Amazon",
+      "Congo",
+      "New Guinea and Australia",
+      "Sundaland",
+      "Indo-Burma",
+      "Mesoamerica",
+      "Wallacea",
+      "Guinean Forests",
+      "Atlantic Forest",
+      "Chocó"
+    ],
+    "theme": "light",
+    "values": [
+      5260,
+      1680,
+      640,
+      510,
+      400,
+      160,
+      146,
+      102,
+      93,
+      84
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "donut"
+}

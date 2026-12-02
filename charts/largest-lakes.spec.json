@@ -1,0 +1,36 @@
+{
+  "options": {
+    "centerLabel": "km² in all",
+    "compact": true,
+    "heading": "Largest lakes by area · share of the top 10's combined area",
+    "height": 220,
+    "labels": [
+      "Caspian Sea",
+      "Superior",
+      "Victoria",
+      "Huron",
+      "Michigan",
+      "Tanganyika",
+      "Baikal",
+      "Great Bear",
+      "Malawi (Nyasa)",
+      "Great Slave"
+    ],
+    "theme": "light",
+    "values": [
+      386400,
+      82100,
+      69484,
+      59570,
+      57757,
+      32900,
+      31500,
+      31328,
+      29604,
+      28568
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "donut"
+}

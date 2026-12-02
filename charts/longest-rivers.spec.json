@@ -1,0 +1,35 @@
+{
+  "options": {
+    "heading": "Longest rivers · km",
+    "horizontal": true,
+    "labels": [
+      "Nile",
+      "Amazon",
+      "Yangtze",
+      "Mississippi–Missouri",
+      "Yenisey–Baikal–Selenga",
+      "Huang He (Yellow River)",
+      "Ob–Irtysh",
+      "Paraná",
+      "Congo",
+      "Amur–Argun"
+    ],
+    "showValues": true,
+    "theme": "light",
+    "values": [
+      6650,
+      6400,
+      6300,
+      5971,
+      5540,
+      5464,
+      5410,
+      4880,
+      4700,
+      4444
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

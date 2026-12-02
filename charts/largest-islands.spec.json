@@ -1,0 +1,36 @@
+{
+  "options": {
+    "decimals": 0,
+    "heading": "Largest islands · thousand km²",
+    "horizontal": true,
+    "labels": [
+      "Greenland",
+      "New Guinea",
+      "Borneo",
+      "Madagascar",
+      "Baffin Island",
+      "Sumatra",
+      "Honshu",
+      "Victoria Island",
+      "Great Britain",
+      "Ellesmere Island"
+    ],
+    "showValues": true,
+    "theme": "light",
+    "values": [
+      2166.086,
+      821.4,
+      755,
+      591.896,
+      507.451,
+      480.793,
+      227.898,
+      217.291,
+      209.331,
+      196.236
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

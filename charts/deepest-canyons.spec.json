@@ -1,0 +1,37 @@
+{
+  "options": {
+    "angleLabels": true,
+    "color": "#67000D,#7F2704,#A63603,#C44103,#D94801,#E8590C,#F16913,#FD8D3C,#FDAE6B,#FDD0A2",
+    "heading": "Deepest canyons · metres deep",
+    "height": 240,
+    "highlight": "none",
+    "labels": [
+      "Yarlung Tsangpo",
+      "Kali Gandaki",
+      "Indus",
+      "Tiger Leaping Gorge",
+      "Cotahuasi",
+      "Colca",
+      "Hells Canyon",
+      "Grand Canyon",
+      "Copper Canyon",
+      "Tara River"
+    ],
+    "theme": "light",
+    "values": [
+      -6009,
+      -5571,
+      -4500,
+      -3790,
+      -3354,
+      -3350,
+      -2400,
+      -1857,
+      -1600,
+      -1300
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

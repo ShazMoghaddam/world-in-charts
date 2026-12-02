@@ -1,0 +1,38 @@
+{
+  "options": {
+    "angleLabels": true,
+    "goal": 8849,
+    "goalLabel": "Everest",
+    "heading": "Deepest ocean trenches · metres below sea level",
+    "height": 240,
+    "highlight": "none",
+    "labels": [
+      "Mariana",
+      "Tonga",
+      "Philippine",
+      "Kermadec",
+      "Izu–Ogasawara",
+      "Kuril–Kamchatka",
+      "Santa Cruz",
+      "New Britain",
+      "Yap",
+      "San Cristóbal"
+    ],
+    "theme": "light",
+    "values": [
+      10924,
+      10816,
+      10045,
+      10003,
+      9775,
+      9604,
+      9142,
+      9140,
+      8929,
+      8483
+    ],
+    "width": 720
+  },
+  "spec": "bezel-charts/1",
+  "type": "bars"
+}

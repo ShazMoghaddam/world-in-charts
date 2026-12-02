@@ -16,6 +16,7 @@ World in Charts uses date versions: `vYYYY.MM` for each release, with a third nu
 - New Redraw charts workflow: on Dependabot's pull requests it redraws the charts, commits them to the same pull request and runs the checks again. It stops without committing if anything other than the charts changes. It uses the shared workflow from Bezel Charts 1.12.1, so a fix there reaches every project.
 - Dependabot now gives bezel-charts a pull request of its own, checked monthly, and groups the other packages and the GitHub Actions.
 - The checks can be run by hand from the Actions tab.
+- Each chart now has a data snapshot next to it (`charts/<id>.spec.json`, from Bezel Charts 1.13.0): the exact data and options it was drawn from. If a future Bezel Charts release changes what a chart says, not just how it looks, the Redraw charts workflow stops and asks for a look instead of committing. Bezel Charts is now 1.13.0, which draws every chart exactly as before.
 
 ## v2026.11.1 (16 November 2026)
 

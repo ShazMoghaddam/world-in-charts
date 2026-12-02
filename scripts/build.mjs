@@ -1,16 +1,22 @@
 // Renders every chart in charts/ from the data files, using Bezel Charts.
 import { readFileSync, writeFileSync } from 'node:fs';
-import { toSVG } from 'bezel-charts';
+import { toSVG, toSpec } from 'bezel-charts';
 
 const load = (id) => JSON.parse(readFileSync(new URL(`../data/${id}.json`, import.meta.url)));
-// Bezel Charts 1.11+ works out its ids from the chart itself, so unchanged data gives an unchanged SVG.
-const save = (id, svg) => writeFileSync(new URL(`../charts/${id}.svg`, import.meta.url), svg);
+// Each chart is saved twice: how it looks (charts/<id>.svg) and what it says (charts/<id>.spec.json, its exact data and
+// options). Bezel Charts works out its ids from the chart itself, so unchanged data gives an unchanged SVG, and the
+// snapshot never includes the Bezel Charts version, so only a change to the data changes it.
+const chart = (type, options) => ({ svg: toSVG(type, options), spec: toSpec(type, options) });
+const save = (id, { svg, spec }) => {
+  writeFileSync(new URL(`../charts/${id}.svg`, import.meta.url), svg);
+  writeFileSync(new URL(`../charts/${id}.spec.json`, import.meta.url), spec);
+};
 const WIDTH = 720;
 
 // Each chart is chosen to suit its data. See the README for why.
 const charts = {
   // Stacked bars: the solid part is ring-counted, the striped part is only estimated.
-  'oldest-trees': (d) => toSVG('bars', {
+  'oldest-trees': (d) => chart('bars', {
     heading: `${d.title} · years`,
     labels: d.entries.map((e) => e.name.replace(/ \(.*\)$/, '')),
     values: [d.entries.map((e) => e.verified), d.entries.map((e) => e.value - e.verified)],
@@ -19,21 +25,21 @@ const charts = {
     horizontal: true, stacked: true, width: WIDTH, theme: 'light',
   }),
   // Plain ranked bars: one consistent source, one measure.
-  'longest-rivers': (d) => toSVG('bars', {
+  'longest-rivers': (d) => chart('bars', {
     heading: `${d.title} · km`,
     labels: d.entries.map((e) => e.name),
     values: d.entries.map((e) => e.value),
     horizontal: true, 'show-values': true, width: WIDTH, theme: 'light',
   }),
   // Bars hanging below zero, like the lakes themselves.
-  'deepest-lakes': (d) => toSVG('bars', {
+  'deepest-lakes': (d) => chart('bars', {
     heading: `${d.title} · metres below the surface`,
     labels: d.entries.map((e) => e.name),
     values: d.entries.map((e) => -e.value),
     'show-values': true, 'angle-labels': true, highlight: 'none', suffix: ' m', height: 220, width: WIDTH, theme: 'light',
   }),
   // Grouped bars: height next to prominence shows which peaks stand alone.
-  'highest-mountains': (d) => toSVG('bars', {
+  'highest-mountains': (d) => chart('bars', {
     heading: `${d.title} · metres`,
     labels: d.entries.map((e) => e.name),
     values: [d.entries.map((e) => e.value), d.entries.map((e) => e.prominence)],
@@ -42,7 +48,7 @@ const charts = {
     horizontal: true, width: WIDTH, theme: 'light',
   }),
   // A donut: how the top 10's combined surface splits. The Caspian alone is about half.
-  'largest-lakes': (d) => toSVG('donut', {
+  'largest-lakes': (d) => chart('donut', {
     heading: `${d.title} · share of the top 10's combined area`,
     labels: d.entries.map((e) => e.name),
     values: d.entries.map((e) => e.value),
@@ -51,7 +57,7 @@ const charts = {
   // Ranked bars coloured by desert type: one series per type, so the legend explains the colours.
   'largest-deserts': (d) => {
     const types = [...new Set(d.entries.map((e) => e.type))];
-    return toSVG('bars', {
+    return chart('bars', {
       heading: `${d.title} · thousand km²`,
       labels: d.entries.map((e) => e.name),
       values: types.map((t) => d.entries.map((e) => (e.type === t ? e.value / 1000 : 0))),
@@ -61,7 +67,7 @@ const charts = {
     });
   },
   // Columns with the Burj Khalifa as a dashed line: every one of them is taller.
-  'tallest-waterfalls': (d) => toSVG('bars', {
+  'tallest-waterfalls': (d) => chart('bars', {
     heading: `${d.title} · metres`,
     labels: d.entries.map((e) => e.name),
     values: d.entries.map((e) => e.value),
@@ -69,7 +75,7 @@ const charts = {
     'angle-labels': true, highlight: 'none', height: 240, width: WIDTH, theme: 'light',
   }),
   // Bars split by evidence: a dated eruption, or active but with no eruption on record.
-  'highest-volcanoes': (d) => toSVG('bars', {
+  'highest-volcanoes': (d) => chart('bars', {
     heading: `${d.title} · metres`,
     labels: d.entries.map((e) => e.name),
     values: [d.entries.map((e) => (e.dated ? e.value : 0)), d.entries.map((e) => (e.dated ? 0 : e.value))],
@@ -78,7 +84,7 @@ const charts = {
     horizontal: true, stacked: true, width: WIDTH, theme: 'light',
   }),
   // Columns with Everest's height as a dashed line: nine of the ten trenches are deeper than it is tall.
-  'deepest-trenches': (d) => toSVG('bars', {
+  'deepest-trenches': (d) => chart('bars', {
     heading: `${d.title} · metres below sea level`,
     labels: d.entries.map((e) => e.name.replace(' Trench', '')),
     values: d.entries.map((e) => e.value),
@@ -86,7 +92,7 @@ const charts = {
     'angle-labels': true, highlight: 'none', height: 240, width: WIDTH, theme: 'light',
   }),
   // Columns with the longest one highlighted: Mammoth Cave is far ahead.
-  'longest-caves': (d) => toSVG('bars', {
+  'longest-caves': (d) => chart('bars', {
     heading: `${d.title} · km of surveyed passages`,
     labels: d.entries.map((e) => e.name.replace('Sistema del ', '')),
     values: d.entries.map((e) => e.value),
@@ -94,7 +100,7 @@ const charts = {
   }),
   // Ranked bars with the biggest highlighted: Greenland is in a league of its own.
   // Shown in thousands, since the short form for millions ("2.2m") reads like metres.
-  'largest-islands': (d) => toSVG('bars', {
+  'largest-islands': (d) => chart('bars', {
     heading: `${d.title} · thousand km²`,
     labels: d.entries.map((e) => e.name),
     values: d.entries.map((e) => e.value / 1000),
@@ -103,7 +109,7 @@ const charts = {
   // Columns coloured by continent: one series per continent, so the legend explains the colours.
   'tallest-trees': (d) => {
     const regions = [...new Set(d.entries.map((e) => e.type))];
-    return toSVG('bars', {
+    return chart('bars', {
       heading: `${d.title} · metres`,
       labels: d.entries.map((e) => e.name),
       values: regions.map((r) => d.entries.map((e) => (e.type === r ? e.value : 0))),
@@ -113,7 +119,7 @@ const charts = {
     });
   },
   // A donut in forest greens: the Amazon alone is more than half of the top 10.
-  'largest-rainforests': (d) => toSVG('donut', {
+  'largest-rainforests': (d) => chart('donut', {
     heading: `${d.title} · share of the top 10's primary forest`,
     labels: d.entries.map((e) => e.name),
     values: d.entries.map((e) => e.value / 1000),
@@ -121,7 +127,7 @@ const charts = {
     decimals: 0, 'center-label': 'thousand km² in all', height: 220, width: WIDTH, theme: 'light',
   }),
   // Columns with a colour each, like a row of different creatures.
-  'longest-living-animals': (d) => toSVG('bars', {
+  'longest-living-animals': (d) => chart('bars', {
     heading: `${d.title} · years`,
     labels: d.entries.map((e) => e.name),
     values: d.entries.map((e) => e.value),
@@ -129,7 +135,7 @@ const charts = {
     'show-values': true, 'angle-labels': true, height: 240, width: WIDTH, theme: 'light',
   }),
   // A scatter of age against size: the biggest craters are also some of the oldest.
-  'largest-craters': (d) => toSVG('scatter', {
+  'largest-craters': (d) => chart('scatter', {
     heading: `${d.title} · diameter against age`,
     x: d.entries.map((e) => e.ageMa),
     y: d.entries.map((e) => e.value),
@@ -139,7 +145,7 @@ const charts = {
     color: '#FF6B35', zero: true, height: 260, width: WIDTH, theme: 'light',
   }),
   // Columns hanging down in canyon-rock colours, darkest for the deepest.
-  'deepest-canyons': (d) => toSVG('bars', {
+  'deepest-canyons': (d) => chart('bars', {
     heading: `${d.title} · metres deep`,
     labels: d.entries.map((e) => e.name),
     values: d.entries.map((e) => -e.value),
@@ -147,7 +153,7 @@ const charts = {
     'angle-labels': true, highlight: 'none', height: 240, width: WIDTH, theme: 'light',
   }),
   // Ranked bars in reef colours, from coral pink to lagoon blue.
-  'coral-reef-countries': (d) => toSVG('bars', {
+  'coral-reef-countries': (d) => chart('bars', {
     heading: `${d.title} · km² of reef`,
     labels: d.entries.map((e) => e.name),
     values: d.entries.map((e) => e.value),
@@ -155,7 +161,7 @@ const charts = {
     horizontal: true, 'show-values': true, width: WIDTH, theme: 'light',
   }),
   // Each continent's bar runs from its record low (blue, below zero) to its record high (red, above).
-  'temperature-records': (d) => toSVG('bars', {
+  'temperature-records': (d) => chart('bars', {
     heading: `${d.title} · °C`,
     labels: d.entries.map((e) => e.name),
     values: [d.entries.map((e) => e.value), d.entries.map((e) => e.low)],
@@ -164,7 +170,7 @@ const charts = {
     stacked: true, 'angle-labels': true, height: 260, width: WIDTH, theme: 'light',
   }),
   // A skyline: columns shading from dusk violet to sunset orange.
-  'tallest-buildings': (d) => toSVG('bars', {
+  'tallest-buildings': (d) => chart('bars', {
     heading: `${d.title} · metres`,
     labels: d.entries.map((e) => e.name.replace(' CTF Finance Centre', ' CTF').replace(' Finance Center', '')),
     values: d.entries.map((e) => e.value),
@@ -174,7 +180,7 @@ const charts = {
   // Ranked bars split by what they carry: high-speed rail dominates.
   'longest-bridges': (d) => {
     const types = [...new Set(d.entries.map((e) => e.type))];
-    return toSVG('bars', {
+    return chart('bars', {
       heading: `${d.title} · km`,
       labels: d.entries.map((e) => e.name.replace(' Grand Bridge', '').replace(' Viaduct', '').replace(' Causeway', '')),
       values: types.map((t) => d.entries.map((e) => (e.type === t ? e.value : 0))),
@@ -185,7 +191,7 @@ const charts = {
     });
   },
   // Ranked bars in gallery colours, in millions of visitors.
-  'most-visited-museums': (d) => toSVG('bars', {
+  'most-visited-museums': (d) => chart('bars', {
     heading: `${d.title} · million visitors in 2025`,
     labels: d.entries.map((e) => e.name),
     values: d.entries.map((e) => e.value / 1e6),
@@ -196,7 +202,7 @@ const charts = {
   'largest-ice-caps': (d) => {
     const zone = (e) => (e.country === 'Antarctica' ? 'Antarctic' : ['USA', 'Chile, Argentina'].includes(e.country) ? 'Mountain icefield' : 'Arctic');
     const zones = ['Antarctic', 'Arctic', 'Mountain icefield'];
-    return toSVG('bars', {
+    return chart('bars', {
       heading: `${d.title} · thousand km²`,
       labels: d.entries.map((e) => e.name.replace(' Ice Cap', '').replace(' Icefield', '').replace(' Northern', '').replace('Antarctic Peninsula ice', 'Antarctic Peninsula')),
       values: zones.map((z) => d.entries.map((e) => (zone(e) === z ? e.value / 1000 : 0))),
@@ -207,7 +213,7 @@ const charts = {
     });
   },
   // Each city's bar runs from its most cautious date (solid) to the earliest date anyone claims (striped).
-  'oldest-cities': (d) => toSVG('bars', {
+  'oldest-cities': (d) => chart('bars', {
     heading: `${d.title} · thousand years`,
     labels: d.entries.map((e) => e.name),
     values: [
