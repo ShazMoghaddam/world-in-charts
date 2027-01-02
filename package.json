@@ -32,6 +32,6 @@
     "node": ">=18"
   },
   "devDependencies": {
-    "bezel-charts": "^1.13.0"
+    "bezel-charts": "^1.18.1"
   }
 }
